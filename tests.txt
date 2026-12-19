@@ -1,0 +1,8 @@
+test_arp (__main__.TestDetection.test_arp) ... ok
+test_dhcp_synthetic_decoder_only (__main__.TestDetection.test_dhcp_synthetic_decoder_only) ... ok
+test_dns (__main__.TestDetection.test_dns) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK

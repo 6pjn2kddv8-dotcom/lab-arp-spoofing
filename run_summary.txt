@@ -1,0 +1,66 @@
+{
+  "captures": [
+    {
+      "file": "arp_before.pcap",
+      "sha256": "5ce9e2d76ba53fd25bce23949b6f516ab25f83a0187820fc37ef679da3a54e5f",
+      "start": "2026-11-28T03:20:46.618+00:00",
+      "end": "2026-11-28T03:45:49.457+00:00",
+      "counts": {
+        "frames": 1541,
+        "arp": 1541
+      },
+      "alert_count": 1499,
+      "distinct_dns_transactions": 0,
+      "arp_pairs": [
+        {
+          "ip": "172.20.0.10",
+          "mac": "00:0c:29:88:82:81",
+          "frames": 749
+        },
+        {
+          "ip": "172.20.0.10",
+          "mac": "32:26:22:17:b2:26",
+          "frames": 14
+        },
+        {
+          "ip": "172.20.0.53",
+          "mac": "00:0c:29:88:82:81",
+          "frames": 750
+        },
+        {
+          "ip": "172.20.0.53",
+          "mac": "de:52:d6:03:97:8f",
+          "frames": 12
+        },
+        {
+          "ip": "172.20.0.66",
+          "mac": "00:0c:29:88:82:81",
+          "frames": 16
+        }
+      ]
+    },
+    {
+      "file": "dns_attack.pcap",
+      "sha256": "89fbdae7ccb1a678b79b42e1bc05161fb94f79f06719eea2eb2b83b42e7b0e5e",
+      "start": "2026-11-28T03:32:09.510+00:00",
+      "end": "2026-11-28T03:45:01.606+00:00",
+      "counts": {
+        "frames": 137,
+        "dns": 137,
+        "dns_responses": 59,
+        "dns_legitimate_a": 13,
+        "dns_unexpected_a": 14
+      },
+      "alert_count": 14,
+      "distinct_dns_transactions": 5,
+      "arp_pairs": []
+    }
+  ],
+  "total_frames": 1678,
+  "total_alerts": 1513,
+  "by_type": {
+    "ARP spoofing": 1499,
+    "DNS spoofing": 14
+  },
+  "note": "Alertes par trame et signature, pas nombre d’attaques indépendantes. Détection Python hors ligne, pas logs Suricata."
+}

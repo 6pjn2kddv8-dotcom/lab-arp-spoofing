@@ -1,0 +1,8 @@
+# IDS passif, signatures IPv4/UDP spécifiques au réseau isolé du labo.
+# SID 1000001 : réponse à bank.lab.test contenant le faux enregistrement A.
+alert udp any 53 -> 172.20.0.10 any (msg:"LAB DNS - reponse dirigeant vers le faux site"; byte_test:1,&,128,2; content:"|04|bank|03|lab|04|test|00|"; nocase; offset:12; depth:15; content:"|00 04 ac 14 00 42|"; distance:0; sid:1000001; rev:1;)
+# SID 1000002 : réponse DNS d'une adresse IP autre que celle du résolveur attendu.
+alert udp !172.20.0.53 53 -> 172.20.0.10 any (msg:"LAB DNS - serveur DNS non autorise"; byte_test:1,&,128,2; sid:1000002; rev:1;)
+# SID 1000003 : aucun serveur DHCP n'est autorisé sur le VMnet2 d'origine.
+# Si un DHCP légitime est ajouté, exclure son adresse et vérifier l'option DNS.
+alert udp any 67 -> any 68 (msg:"LAB DHCP - message serveur inattendu"; content:"|63 82 53 63|"; offset:236; depth:4; sid:1000003; rev:1;)
